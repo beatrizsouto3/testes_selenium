@@ -1,0 +1,15 @@
+services:
+  db:
+    image: postgres:17.5-alpine
+    container_name: postgres_miniaturas
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: ${DATABASE_USERNAME:-postgres}
+      POSTGRES_PASSWORD: ${DATABASE_PASSWORD:-123}
+      POSTGRES_DB: ${DATABASE_NAME:-miniaturas_db}
+    volumes:
+      - pgdata_miniaturas:/var/lib/postgresql/data
+
+volumes:
+  pgdata_miniaturas:

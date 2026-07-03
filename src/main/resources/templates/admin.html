@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{layout :: head-miniaturas('Mini.Soutos | admin')}"></head>
+
+<body>
+
+<header th:replace="~{layout :: header-generico}"></header>
+<nav th:replace="~{layout :: nav-mini}"></nav>
+
+
+<div class="container admin-dashboard" style="margin-top: 30px;">
+    <div class="admin-hero">
+        <div>
+            <span class="section-kicker">Gest&atilde;o Miniaturas</span>
+            <h2>Painel Admin</h2>
+        </div>
+
+        <a th:href="@{/cadastro}" class="btn btn-primary admin-create-btn">
+            <i class="fa fa-plus"></i> Cadastrar Nova Miniatura
+        </a>
+    </div>
+
+    <div th:replace="~{index :: sucesso}"></div>
+
+    <div class="admin-table-card">
+        <div class="admin-table-head">
+            <div>
+                <span class="section-kicker">Itens cadastrados</span>
+                <h3>Miniaturas da loja</h3>
+            </div>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-striped admin-table" style="margin-top: 20px;">
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Modelo</th>
+                    <th>Pre&ccedil;o</th>
+                    <th>Fabricante</th>
+                    <th>Tamanho</th>
+                    <th>Status</th>
+                    <th class="admin-actions-col">A&ccedil;&otilde;es</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="miniatura : ${todasMiniaturas}" th:classappend="${miniatura.isDelete != null ? 'is-unavailable' : ''}">
+                    <td th:text="${miniatura.id}">1</td>
+                    <td class="admin-model-cell" th:text="${miniatura.modelo}">modelo</td>
+                    <td th:text="'R$ ' + ${miniatura.preco}">0.00</td>
+                    <td th:text="${miniatura.fabricante}">fabrica</td>
+                    <td th:text="${miniatura.tamanho}">p</td>
+
+                    <td>
+                        <span th:if="${miniatura.isDelete == null}" class="label label-success">Dispon&iacute;vel</span>
+                        <span th:if="${miniatura.isDelete != null}" class="label label-danger">Indispon&iacute;vel</span>
+                    </td>
+
+                    <td class="admin-actions">
+                        <a th:href="@{/editar/{id}(id=${miniatura.id})}" class="btn btn-warning btn-sm">
+                            <i class="fa fa-pencil"></i> Editar
+                        </a>
+
+                        <a th:if="${miniatura.isDelete == null}"
+                           th:href="@{'/apagar/' + ${miniatura.id}}"
+                           class="btn btn-danger btn-sm">
+                            <i class="fa fa-trash"></i> Apagar
+                        </a>
+
+                        <a th:if="${miniatura.isDelete != null}"
+                           th:href="@{'/restaurar/' + ${miniatura.id}}"
+                           class="btn btn-success btn-sm">
+                            <i class="fa fa-refresh"></i> Restaurar
+                        </a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

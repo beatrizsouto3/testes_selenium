@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{layout :: head-miniaturas('Mini.Soutos | Carrinho')}"></head>
+
+<body>
+
+<header th:replace="~{layout :: header-generico}"></header>
+<nav th:replace="~{layout :: nav-mini}"></nav>
+
+<div class="container cart-page" style="margin-top: 30px; max-width: 980px;">
+    <div class="cart-hero">
+        <div>
+            <span class="section-kicker">Pedido</span>
+            <h2>Carrinho de Compras</h2>
+        </div>
+        <span class="cart-hero-icon"><i class="fa fa-shopping-cart"></i></span>
+    </div>
+
+    <div class="cart-table-card table-responsive">
+        <table class="table table-striped cart-table" style="margin-top: 20px; border: 1px solid #ddd;">
+            <thead style="background-color: #f5f5f5;">
+            <tr>
+                <th>Modelo</th>
+                <th>Fabricante</th>
+                <th>Tamanho</th>
+                <th style="text-align: right;">Pre&ccedil;o</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="item : ${carrinho}">
+                <td class="cart-model-cell" th:text="${item.modelo}">Modelo</td>
+                <td th:text="${item.fabricante}">Fabricante</td>
+                <td th:text="${item.tamanho}">Tamanho</td>
+                <td class="cart-price-cell" style="text-align: right; font-weight: bold;" th:text="'R$ ' + ${item.preco}">0.00</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="cart-summary-card" style="display: flex; justify-content: space-between; align-items: center; margin-top: 25px; padding: 20px; background-color: #f9f9f9; border: 1px solid #ddd; border-radius: 4px;">
+        <h4 style="margin: 0;">Total do Pedido: <span class="cart-total-value" style="font-weight: bold;" th:text="'R$ ' + ${totalCarrinho}">R$ 0.00</span></h4>
+
+        <div class="cart-summary-actions">
+            <a th:href="@{/}" class="btn btn-default" style="margin-right: 10px;">
+                Continuar Comprando
+            </a>
+
+            <a th:href="@{/finalizarCompra}" class="btn btn-success checkout-btn" style="font-weight: bold;">
+                <i class="fa fa-shopping-bag"></i> Finalizar Compra
+            </a>
+        </div>
+    </div>
+</div>
+
+<footer th:replace="~{layout :: footer-generico}"></footer>
+
+</body>
+</html>

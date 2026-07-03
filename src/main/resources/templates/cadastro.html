@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{layout :: head-miniaturas('Mini.Soutos | cadastro')}"></head>
+
+<body>
+
+<header th:replace="~{layout :: header-generico}"></header>
+<nav th:replace="~{layout :: nav-mini}"></nav>
+
+<div class="container admin-form-page" style="margin-top: 30px; max-width: 760px;">
+    <div class="admin-form-card">
+        <div class="admin-form-head">
+            <span class="section-kicker">Cadastro Miniatura</span>
+            <h2>Registrar Nova Miniatura</h2>
+        </div>
+
+        <form th:action="@{/salvar}" method="POST" th:object="${miniatura}" style="margin-top: 20px;">
+
+            <div th:if="${#fields.hasErrors('*')}" class="alert alert-danger mini-feedback">
+                <span class="feedback-icon"><i class="fa fa-exclamation-circle"></i></span>
+                Corrija os erros no formul&aacute;rio antes de prosseguir
+            </div>
+
+            <input type="hidden" th:field="*{id}" />
+
+            <div class="form-grid">
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label for="modelo">Modelo:</label>
+                    <input id="modelo" type="text" th:field="*{modelo}" class="form-control" placeholder="add modelo" />
+                    <!-- <span th:if="${#fields.hasError('modelo')}" th:errors="*{modelo}">Erro no modelo</span> olho se tem algum erro na entrada, caso tenha, mostra mensagem-->
+                </div>
+
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label for="fabricante">Fabricante</label>
+                    <input id="fabricante" type="text" th:field="*{fabricante}" class="form-control" placeholder="Nome do fabricante" />
+<!--                <span th:if="${#fields.hasError('fabricante')}" th:errors="*{fabricante}">Erro no fabricante</span>-->
+                </div>
+
+                <div class="form-group" style="margin-bottom: 20px;">
+                    <label for="preco">Pre&ccedil;o:</label>
+                    <input id="preco" type="number" step="0.01" th:field="*{preco}" class="form-control" placeholder="0.00" />
+                <!-- <span th:if="${#fields.hasError('preco')}" th:errors="*{preco}">Erro no preco</span> -->
+                </div>
+
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label for="tamanho">Tamanho</label>
+                    <select id="tamanho" th:field="*{tamanho}" class="form-control">
+                        <option value="" disabled selected>Selecione o tamanho</option>
+                        <option value="P">P</option>
+                        <option value="p">p</option>
+                        <option value="M">M</option>
+                        <option value="m">m</option>
+                        <option value="G">G</option>
+                        <option value="g">g</option>
+                    </select>
+                <!--   <span th:if="${#fields.hasError('tamanho')}" th:errors="*{tamanho}">Erro no tamanho</span> -->
+                </div>
+            </div>
+
+            <div class="admin-form-actions">
+                <button type="submit" class="btn btn-success">
+                    <i class="fa fa-save"></i> Salvar Miniatura
+                </button>
+
+                <a th:href="@{/admin}" class="btn btn-default">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

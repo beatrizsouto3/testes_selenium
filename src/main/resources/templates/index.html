@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{layout :: head-miniaturas('Mini.Soutos | Home')}"></head>
+
+<body>
+
+<header th:replace="~{layout :: header-generico}"></header>
+<nav th:replace="~{layout :: nav-mini}"></nav>
+
+<div class="container storefront-container" style="margin-top: 30px;">
+    <div class="storefront-heading" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <h2>→ Miniaturas</h2>
+        
+    </div>
+
+    <div th:fragment="sucesso" class="feedback-container" style="margin-top: 15px;">
+
+        <div th:if="${mensagemDeSucesso}" class="alert alert-success mini-feedback" role="alert"
+             style="color: #155724; background-color: #d4edda; border-color: #c3e6cb; padding: 15px; border-radius: 4px; margin-bottom: 20px;">
+
+            <span class="feedback-icon"><i class="fa fa-check-circle"></i></span>
+            <span th:text="${mensagemDeSucesso}">Mensagem de confirma&ccedil;&atilde;o padr&atilde;o</span>
+        </div>
+
+    </div>
+
+    <section class="mini-showcase" th:if="${miniaturasDisponiveis != null}">
+        <div class="mini-section-title">
+            <div>
+                <span class="section-kicker">Novidades ツ</span>
+                <h3>Miniaturas em destaque</h3>
+            </div>
+            <div id="mini-showcase-nav" class="products-slick-nav mini-showcase-nav"></div>
+        </div>
+
+        <div class="products-slick mini-product-carousel" data-nav="#mini-showcase-nav">
+            <article class="product mini-featured-card" th:each="miniatura : ${miniaturasDisponiveis}">
+                <div class="product-img mini-featured-img">
+                    <img th:src="@{'/img/' + ${miniatura.imgUrl}}" alt="imagem miniatura"/>
+                    <span class="mini-badge">Dispon&iacute;vel</span>
+                </div>
+
+                <div class="product-body">
+                    <p class="product-category" th:text="${miniatura.fabricante}">Fabricante</p>
+                    <h3 class="product-name">
+                        <a th:href="@{'/detalhe/' + ${miniatura.id}}" th:text="${miniatura.modelo}">Modelo</a>
+                    </h3>
+                    <h4 class="product-price" th:text="'R$ ' + ${miniatura.preco}">R$ 0.00</h4>
+                    <div class="mini-carousel-actions">
+                        <a th:href="@{'/detalhe/' + ${miniatura.id}}" title="Ver detalhes">
+                            <i class="fa fa-eye"></i>
+                        </a>
+                        <a th:href="@{'/adicionarCarrinho/' + ${miniatura.id}}" title="Adicionar ao carrinho">
+                            <i class="fa fa-shopping-cart"></i>
+                        </a>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <div class="mini-section-title mini-grid-title">
+        <div>
+            <span class="section-kicker">catálogo ツ</span>
+            <h3>Todas as miniaturas</h3>
+        </div>
+    </div>
+
+    <div class="row miniaturas-grid">
+        <div class="col-md-4 col-sm-6" th:each="miniatura : ${miniaturasDisponiveis}">
+            <div class="card miniatura-card" style="width: 18rem; margin-bottom: 20px; border: 1px solid #ccc; padding: 10px;">
+
+                <img th:src="@{'/img/' +  ${miniatura.imgUrl}}" class="card-img-top" alt="imagem miniatura" style="max-width: 100%; height: 200px; object-fit: contain;"/>
+
+                <div class="card-body">
+                    <h5 class="card-title" th:text="${miniatura.modelo}">modelo</h5>
+
+                    <p class="card-text" th:text="'Tamanho: ' + ${miniatura.tamanho}">tamanho</p>
+
+                    <p class="card-text" th:text="'Fabricante: ' + ${miniatura.fabricante}">fabricante</p>
+
+                    <p class="card-text" th:text="'R$' + ${miniatura.preco}">0.00</p>
+
+                    <a th:href="@{'/detalhe/' + ${miniatura.id}}" class="btn btn-default mini-details-btn">
+                        Detalhes
+                    </a>
+
+                    <a th:href="@{'/adicionarCarrinho/' + ${miniatura.id}}" class="btn btn-primary mini-cart-btn">
+                        Adicionar ao Carrinho
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<footer th:replace="~{layout :: footer-generico}"></footer>
+
+</body>
+</html>
+
+
+

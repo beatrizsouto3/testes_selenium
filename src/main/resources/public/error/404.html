@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8">
+    <title>Mini.Soutos - rota nao encontrada</title>
+    <link type="text/css" rel="stylesheet" href="/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="/css/font-awesome.min.css">
+    <link type="text/css" rel="stylesheet" href="/css/style.css"/>
+    <script>
+        (function () {
+            try {
+                var savedTheme = localStorage.getItem('mini-soutos-theme');
+                document.documentElement.setAttribute('data-theme', savedTheme || 'light');
+            } catch (error) {
+                document.documentElement.setAttribute('data-theme', 'light');
+            }
+        }());
+    </script>
+</head>
+<body class="error-page">
+
+<div class="text-center error-card">
+
+    <i class="fa fa-map-signs" style="font-size: 80px; margin-bottom: 20px;"></i>
+
+    <h1 style="font-weight: bold; color: #333;">Erro 404</h1>
+
+    <p class="lead" style="color: #666; font-size: 18px; margin-bottom: 30px; max-width: 400px; margin-left: auto; margin-right: auto;">
+        Parece que voc&ecirc; se perdeu no caminho! A rota que voc&ecirc; tentou acessar n&atilde;o existe no nosso servidor.
+    </p>
+
+    <a href="/" class="btn btn-primary" style="color: white; padding: 10px 30px; font-weight: bold;">
+        <i class="fa fa-home"></i> Voltar para Home
+    </a>
+</div>
+
+</body>
+</html>
